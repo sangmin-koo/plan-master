@@ -1,0 +1,25 @@
+# Flutter/Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# Android
+android/.gradle/
+android/local.properties
+android/app/debug.keystore
+
+# 환경설정 (보안)
+android/key.properties
+android/release-key.jks
+
+# OS
+.DS_Store
+Thumbs.db
