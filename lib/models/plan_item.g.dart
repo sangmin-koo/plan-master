@@ -2,10 +2,6 @@
 
 part of 'plan_item.dart';
 
-// **************************************************************************
-// TypeAdapterGenerator
-// **************************************************************************
-
 class PlanItemAdapter extends TypeAdapter<PlanItem> {
   @override
   final int typeId = 0;
@@ -22,13 +18,14 @@ class PlanItemAdapter extends TypeAdapter<PlanItem> {
       priority: fields[2] as int,
       score: fields[3] as int,
       isCompleted: fields[4] as bool?,
+      achievedScore: fields[5] as int?,
     );
   }
 
   @override
   void write(BinaryWriter writer, PlanItem obj) {
     writer
-      ..writeByte(5)
+      ..writeByte(6)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -38,7 +35,9 @@ class PlanItemAdapter extends TypeAdapter<PlanItem> {
       ..writeByte(3)
       ..write(obj.score)
       ..writeByte(4)
-      ..write(obj.isCompleted);
+      ..write(obj.isCompleted)
+      ..writeByte(5)
+      ..write(obj.achievedScore);
   }
 
   @override

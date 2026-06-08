@@ -1,0 +1,406 @@
+{
+  "@@locale": "ko",
+
+  "appTitle": "이번주 할일",
+  "@appTitle": { "description": "앱 이름" },
+
+  "navPlan": "계획",
+  "@navPlan": { "description": "하단 탭 - 계획" },
+  "navHistory": "내역",
+  "@navHistory": { "description": "하단 탭 - 내역" },
+  "navStats": "통계",
+  "@navStats": { "description": "하단 탭 - 통계" },
+  "navSettings": "설정",
+  "@navSettings": { "description": "하단 탭 - 설정" },
+
+  "prevWeek": "이전주",
+  "@prevWeek": { "description": "이전주 버튼" },
+  "thisWeek": "이번주",
+  "@thisWeek": { "description": "이번주 버튼" },
+  "nextWeek": "다음주",
+  "@nextWeek": { "description": "다음주 버튼" },
+
+  "weekLabel": "{year}년 {month}월 {week}주차",
+  "@weekLabel": {
+    "description": "주차 헤더",
+    "placeholders": {
+      "year": { "type": "int" },
+      "month": { "type": "int" },
+      "week": { "type": "int" }
+    }
+  },
+  "weekLabelPassed": "지난주",
+  "@weekLabelPassed": { "description": "지난주 뱃지" },
+  "weekLabelCurrent": "이번주",
+  "@weekLabelCurrent": { "description": "이번주 뱃지" },
+  "weekLabelNext": "다음주",
+  "@weekLabelNext": { "description": "다음주 뱃지" },
+
+  "emptyPlanTitle": "이번 주 계획이 없습니다",
+  "@emptyPlanTitle": { "description": "빈 상태 제목" },
+  "emptyPlanSubtitle": "+ 버튼을 눌러 계획을 추가하세요",
+  "@emptyPlanSubtitle": { "description": "빈 상태 설명" },
+  "copyPrevWeekPlan": "이전 주 계획 복사",
+  "@copyPrevWeekPlan": { "description": "이전 주 계획 복사 버튼" },
+
+  "scoreAchieved": "달성: {achieved}/{total}점 ✓",
+  "@scoreAchieved": {
+    "description": "달성 점수 표시",
+    "placeholders": {
+      "achieved": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "scoreNotAchieved": "미달성: 0/{total}점",
+  "@scoreNotAchieved": {
+    "description": "미달성 표시",
+    "placeholders": {
+      "total": { "type": "int" }
+    }
+  },
+  "scorePartial": "부분달성: {achieved}/{total}점",
+  "@scorePartial": {
+    "description": "부분달성 표시",
+    "placeholders": {
+      "achieved": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+
+  "scoreTargetLabel": "{score}점",
+  "@scoreTargetLabel": {
+    "description": "목표 점수 칩",
+    "placeholders": {
+      "score": { "type": "int" }
+    }
+  },
+  "scoreInputBtn": "입력",
+  "@scoreInputBtn": { "description": "점수 입력 버튼" },
+  "lockTooltip": "주간이 시작된 후 입력 가능",
+  "@lockTooltip": { "description": "잠금 툴팁" },
+
+  "menuEdit": "수정",
+  "@menuEdit": { "description": "팝업 메뉴 - 수정" },
+  "menuDelete": "삭제",
+  "@menuDelete": { "description": "팝업 메뉴 - 삭제" },
+  "menuResetScore": "점수 초기화",
+  "@menuResetScore": { "description": "팝업 메뉴 - 점수 초기화" },
+
+  "scoreInputTitle": "달성 점수 입력",
+  "@scoreInputTitle": { "description": "달성 점수 입력 다이얼로그 제목" },
+  "scoreRangeLabel": "0점  ~  {max}점",
+  "@scoreRangeLabel": {
+    "description": "점수 범위 표시",
+    "placeholders": {
+      "max": { "type": "int" }
+    }
+  },
+  "scoreGoalLabel": "(목표)",
+  "@scoreGoalLabel": { "description": "목표 레이블" },
+  "quickBtnZero": "0점\n미달성",
+  "@quickBtnZero": { "description": "퀵버튼 - 미달성" },
+  "quickBtnHalf": "{half}점\n절반",
+  "@quickBtnHalf": {
+    "description": "퀵버튼 - 절반",
+    "placeholders": {
+      "half": { "type": "int" }
+    }
+  },
+  "quickBtnFull": "{score}점\n목표달성",
+  "@quickBtnFull": {
+    "description": "퀵버튼 - 목표달성",
+    "placeholders": {
+      "score": { "type": "int" }
+    }
+  },
+  "btnCancel": "취소",
+  "@btnCancel": { "description": "취소 버튼" },
+  "btnReset": "초기화",
+  "@btnReset": { "description": "초기화 버튼" },
+  "btnSave": "저장",
+  "@btnSave": { "description": "저장 버튼" },
+  "btnCopy": "복사",
+  "@btnCopy": { "description": "복사 버튼" },
+  "btnOverwrite": "덮어쓰기",
+  "@btnOverwrite": { "description": "덮어쓰기 버튼" },
+
+  "copyDialogTitle": "이전 주 계획 복사",
+  "@copyDialogTitle": { "description": "복사 다이얼로그 제목" },
+  "copyDialogSubtitle": "복사할 주차를 선택하세요\n(달성 점수는 초기화됩니다)",
+  "@copyDialogSubtitle": { "description": "복사 다이얼로그 설명" },
+  "planCount": "계획 {count}개 · 총 {total}점",
+  "@planCount": {
+    "description": "계획 개수 표시",
+    "placeholders": {
+      "count": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "overwriteTitle": "계획 덮어쓰기",
+  "@overwriteTitle": { "description": "덮어쓰기 다이얼로그 제목" },
+  "overwriteContent": "이미 이번 주 계획이 있습니다.\n복사하면 기존 계획이 삭제됩니다.\n계속하시겠습니까?",
+  "@overwriteContent": { "description": "덮어쓰기 다이얼로그 내용" },
+  "copySuccess": "✅ 계획을 복사했습니다",
+  "@copySuccess": { "description": "복사 성공 메시지" },
+  "copyNoPrev": "복사할 이전 주 계획이 없습니다",
+  "@copyNoPrev": { "description": "복사할 계획 없음" },
+  "copyEmpty": "복사할 계획이 없습니다",
+  "@copyEmpty": { "description": "복사 대상 없음" },
+
+  "scoreSummaryAchieved": "달성 점수",
+  "@scoreSummaryAchieved": { "description": "하단 카드 - 달성 점수" },
+  "scoreSummaryTarget": "목표 점수",
+  "@scoreSummaryTarget": { "description": "하단 카드 - 목표 점수" },
+  "scoreInputCount": "({input}/{total}개 입력됨)",
+  "@scoreInputCount": {
+    "description": "입력 개수",
+    "placeholders": {
+      "input": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "achievementRate": "달성률 {rate}%",
+  "@achievementRate": {
+    "description": "달성률 표시",
+    "placeholders": {
+      "rate": { "type": "String" }
+    }
+  },
+
+  "deletePlanTitle": "계획 삭제",
+  "@deletePlanTitle": { "description": "삭제 다이얼로그 제목" },
+  "deletePlanContent": "이 계획을 삭제하시겠습니까?",
+  "@deletePlanContent": { "description": "삭제 다이얼로그 내용" },
+
+  "addPlanTitle": "계획 추가",
+  "@addPlanTitle": { "description": "계획 추가 화면 제목" },
+  "editPlanTitle": "계획 수정",
+  "@editPlanTitle": { "description": "계획 수정 화면 제목" },
+  "planContentLabel": "계획 내용",
+  "@planContentLabel": { "description": "계획 내용 레이블" },
+  "planContentHint": "이번 주 계획을 입력하세요",
+  "@planContentHint": { "description": "계획 내용 힌트" },
+  "priorityLabel": "우선순위",
+  "@priorityLabel": { "description": "우선순위 레이블" },
+  "scoreLabel": "점수",
+  "@scoreLabel": { "description": "점수 레이블" },
+  "scoreMin": "1점",
+  "@scoreMin": { "description": "최소 점수" },
+  "scoreMax": "100점",
+  "@scoreMax": { "description": "최대 점수" },
+  "btnAddPlan": "계획 추가",
+  "@btnAddPlan": { "description": "계획 추가 버튼" },
+  "btnEditDone": "수정 완료",
+  "@btnEditDone": { "description": "수정 완료 버튼" },
+  "planEmptyError": "계획 내용을 입력해주세요",
+  "@planEmptyError": { "description": "계획 내용 빈값 오류" },
+
+  "historyTitle": "내역",
+  "@historyTitle": { "description": "내역 화면 제목" },
+  "noWeeksInMonth": "해당 월에 주차가 없습니다",
+  "@noWeeksInMonth": { "description": "주차 없음 메시지" },
+  "selectWeekHint": "주차를 선택하면 내역을 볼 수 있어요",
+  "@selectWeekHint": { "description": "주차 선택 안내" },
+  "weekChipLabel": "{week}주차",
+  "@weekChipLabel": {
+    "description": "주차 칩 레이블",
+    "placeholders": {
+      "week": { "type": "int" }
+    }
+  },
+  "inputCountLabel": "{input}/{total}개 입력됨",
+  "@inputCountLabel": {
+    "description": "입력 개수 레이블",
+    "placeholders": {
+      "input": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "historyScoreAchieved": "달성 {achieved}/{total}점",
+  "@historyScoreAchieved": {
+    "description": "내역 달성 표시",
+    "placeholders": {
+      "achieved": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "historyScoreNotAchieved": "미달성 0/{total}점",
+  "@historyScoreNotAchieved": {
+    "description": "내역 미달성 표시",
+    "placeholders": {
+      "total": { "type": "int" }
+    }
+  },
+  "historyScorePartial": "부분달성 {achieved}/{total}점",
+  "@historyScorePartial": {
+    "description": "내역 부분달성 표시",
+    "placeholders": {
+      "achieved": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+
+  "statsTitle": "통계",
+  "@statsTitle": { "description": "통계 화면 제목" },
+  "statsPeriodMonth": "월별",
+  "@statsPeriodMonth": { "description": "통계 기간 - 월별" },
+  "statsPeriodQuarter": "분기",
+  "@statsPeriodQuarter": { "description": "통계 기간 - 분기" },
+  "statsPeriodYear": "연도",
+  "@statsPeriodYear": { "description": "통계 기간 - 연도" },
+  "statsYearMonth": "{year}년 {month}월",
+  "@statsYearMonth": {
+    "description": "연월 표시",
+    "placeholders": {
+      "year": { "type": "int" },
+      "month": { "type": "int" }
+    }
+  },
+  "statsTotalAchieved": "총 달성점수",
+  "@statsTotalAchieved": { "description": "총 달성점수" },
+  "statsAvgRate": "평균 달성률",
+  "@statsAvgRate": { "description": "평균 달성률" },
+  "statsMaxScore": "최고 점수",
+  "@statsMaxScore": { "description": "최고 점수" },
+  "statsNoData": "데이터가 없습니다",
+  "@statsNoData": { "description": "데이터 없음" },
+  "statsNoDataSub": "계획을 작성하고 체크하면 통계가 생성됩니다",
+  "@statsNoDataSub": { "description": "데이터 없음 설명" },
+  "statsWeeklyScore": "주간 달성 점수",
+  "@statsWeeklyScore": { "description": "그래프 제목" },
+  "statsLegendTarget": "목표 점수",
+  "@statsLegendTarget": { "description": "범례 - 목표 점수" },
+  "statsLegendAchieved": "달성 점수",
+  "@statsLegendAchieved": { "description": "범례 - 달성 점수" },
+  "statsWeekLabel": "{week}주",
+  "@statsWeekLabel": {
+    "description": "그래프 X축 주차",
+    "placeholders": {
+      "week": { "type": "int" }
+    }
+  },
+
+  "settingsTitle": "설정",
+  "@settingsTitle": { "description": "설정 화면 제목" },
+  "sectionDisplay": "화면 설정",
+  "@sectionDisplay": { "description": "섹션 - 화면 설정" },
+  "sectionNotification": "알림 설정",
+  "@sectionNotification": { "description": "섹션 - 알림 설정" },
+  "sectionData": "데이터",
+  "@sectionData": { "description": "섹션 - 데이터" },
+  "sectionAppInfo": "앱 정보",
+  "@sectionAppInfo": { "description": "섹션 - 앱 정보" },
+  "sectionLanguage": "언어",
+  "@sectionLanguage": { "description": "섹션 - 언어" },
+
+  "settingBgColor": "배경색",
+  "@settingBgColor": { "description": "배경색 설정 제목" },
+  "settingBgColorSub": "앱 전체 배경색을 변경합니다",
+  "@settingBgColorSub": { "description": "배경색 설정 설명" },
+  "settingFontSize": "글자 크기",
+  "@settingFontSize": { "description": "글자 크기 설정 제목" },
+  "settingFontSizeSub": "앱 전체 글자 크기를 조절합니다",
+  "@settingFontSizeSub": { "description": "글자 크기 설정 설명" },
+  "fontSizeSmall": "작게",
+  "@fontSizeSmall": { "description": "폰트 크기 - 작게" },
+  "fontSizeNormal": "보통",
+  "@fontSizeNormal": { "description": "폰트 크기 - 보통" },
+  "fontSizeLarge": "크게",
+  "@fontSizeLarge": { "description": "폰트 크기 - 크게" },
+  "fontSizeXLarge": "매우 크게",
+  "@fontSizeXLarge": { "description": "폰트 크기 - 매우 크게" },
+  "fontPreviewText": "이번주 계획",
+  "@fontPreviewText": { "description": "폰트 미리보기 텍스트" },
+
+  "settingResultNotify": "결과 입력 알림",
+  "@settingResultNotify": { "description": "결과 알림 제목" },
+  "settingResultNotifySub": "주 시작일 오전 7시에\n결과 입력 알림을 보냅니다",
+  "@settingResultNotifySub": { "description": "결과 알림 설명" },
+  "notifyEnabled": "✅ 결과 입력 알림이 활성화되었습니다",
+  "@notifyEnabled": { "description": "알림 활성화 메시지" },
+  "notifyDisabled": "결과 입력 알림이 비활성화되었습니다",
+  "@notifyDisabled": { "description": "알림 비활성화 메시지" },
+  "notifyPermissionNeeded": "알림 권한이 필요합니다. 앱 설정에서 허용해주세요",
+  "@notifyPermissionNeeded": { "description": "알림 권한 필요 메시지" },
+
+  "settingAutoOpen": "앱 자동 열기",
+  "@settingAutoOpen": { "description": "앱 자동 열기 제목" },
+  "settingAutoOpenSub": "휴대폰 화면을 켤 때\n계획 화면을 자동으로 표시합니다",
+  "@settingAutoOpenSub": { "description": "앱 자동 열기 설명" },
+  "autoOpenEnabled": "✅ 앱 자동 열기가 활성화되었습니다",
+  "@autoOpenEnabled": { "description": "자동 열기 활성화 메시지" },
+  "autoOpenDisabled": "앱 자동 열기가 비활성화되었습니다",
+  "@autoOpenDisabled": { "description": "자동 열기 비활성화 메시지" },
+  "autoOpenInfo": "화면이 켜질 때 이번주 할일 앱이 자동으로 열립니다\n(Android 기기에서 동작합니다)",
+  "@autoOpenInfo": { "description": "자동 열기 안내 메시지" },
+
+  "settingDataTitle": "데이터 내보내기 / 가져오기",
+  "@settingDataTitle": { "description": "데이터 관리 제목" },
+  "settingDataSub": "JSON 파일로 백업 및 복원합니다",
+  "@settingDataSub": { "description": "데이터 관리 설명" },
+  "btnExport": "내보내기  (폴더 선택 후 저장)",
+  "@btnExport": { "description": "내보내기 버튼" },
+  "btnImport": "가져오기  (파일 직접 선택)",
+  "@btnImport": { "description": "가져오기 버튼" },
+  "exportNote": "※ 내보내기: 저장 폴더를 직접 선택합니다\n※ 가져오기: JSON 백업 파일을 직접 선택합니다\n※ 가져오기 시 같은 주차 데이터는 덮어쓰여집니다",
+  "@exportNote": { "description": "내보내기/가져오기 안내" },
+  "exportSuccess": "✅ 저장 완료  ({count}주)",
+  "@exportSuccess": {
+    "description": "내보내기 성공 메시지",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "exportCopyPath": "경로 복사",
+  "@exportCopyPath": { "description": "경로 복사 버튼" },
+  "exportFail": "❌ 저장 실패: {error}",
+  "@exportFail": {
+    "description": "내보내기 실패 메시지",
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "importLoading": "데이터 가져오는 중...",
+  "@importLoading": { "description": "가져오기 로딩 메시지" },
+  "importSuccess": "✅ {count}주 데이터를 가져왔습니다\n파일: {fileName}",
+  "@importSuccess": {
+    "description": "가져오기 성공 메시지",
+    "placeholders": {
+      "count": { "type": "int" },
+      "fileName": { "type": "String" }
+    }
+  },
+  "importFormatError": "❌ 파일 형식이 올바르지 않습니다\n이번주 할일 백업 파일(.json)을 선택해주세요",
+  "@importFormatError": { "description": "파일 형식 오류" },
+  "importFail": "❌ 가져오기 실패: {error}",
+  "@importFail": {
+    "description": "가져오기 실패 메시지",
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "importNoPath": "❌ 파일 경로를 가져올 수 없습니다",
+  "@importNoPath": { "description": "파일 경로 없음" },
+  "exportDialogTitle": "백업 파일을 저장할 폴더를 선택하세요",
+  "@exportDialogTitle": { "description": "내보내기 폴더 선택 다이얼로그 제목" },
+  "importDialogTitle": "이번주 할일 백업 파일(.json)을 선택하세요",
+  "@importDialogTitle": { "description": "가져오기 파일 선택 다이얼로그 제목" },
+
+  "appInfoName": "앱 이름",
+  "@appInfoName": { "description": "앱 이름 레이블" },
+  "appInfoVersion": "버전",
+  "@appInfoVersion": { "description": "버전 레이블" },
+  "appInfoVersionValue": "1.1.0",
+  "@appInfoVersionValue": { "description": "버전 값" },
+
+  "settingLanguage": "언어 설정",
+  "@settingLanguage": { "description": "언어 설정 제목" },
+  "settingLanguageSub": "앱에서 사용할 언어를 선택합니다",
+  "@settingLanguageSub": { "description": "언어 설정 설명" },
+  "langKorean": "한국어",
+  "@langKorean": { "description": "한국어" },
+  "langEnglish": "English",
+  "@langEnglish": { "description": "영어" },
+  "langSystem": "시스템 기본",
+  "@langSystem": { "description": "시스템 기본 언어" }
+}

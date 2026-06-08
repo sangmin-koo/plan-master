@@ -1,5 +1,5 @@
 name: plan_master
-description: 주간 계획 관리 앱 - 계획 작성, 점수 설정, O/X 체크, 통계
+description: 이번주 할일 - 주간 계획 관리, 달성 점수, 통계
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -9,6 +9,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   # 로컬 저장소
   hive: 2.2.3
   hive_flutter: 1.1.0
@@ -17,13 +19,18 @@ dependencies:
   # 막대 그래프
   fl_chart: 0.69.0
   # 날짜 포맷
-  intl: 0.19.0
+  intl: 0.20.2
   # 아이콘
   cupertino_icons: ^1.0.8
   # 설정 저장
   shared_preferences: 2.5.3
-  # 잠금화면 해제 알림 (Android)
+  # 알림 (Android)
   flutter_local_notifications: 18.0.1
+  # 시간대 처리 (예약 알림용)
+  timezone: 0.9.4
+  # 파일 저장 경로 (데이터 내보내기용)
+  path_provider: 2.1.5
+  file_picker: 8.1.4
 
 dev_dependencies:
   flutter_test:
@@ -33,6 +40,7 @@ dev_dependencies:
   build_runner: 2.4.13
 
 flutter:
+  generate: true
   uses-material-design: true
   assets:
     - assets/icons/

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import '../models/plan_item.dart';
 import '../providers/plan_provider.dart';
@@ -34,7 +35,6 @@ class _AddPlanScreenState extends State<AddPlanScreen> {
       _priority = widget.editItem!.priority;
       _score = widget.editItem!.score;
     } else {
-      // 자동 우선순위: 기존 항목 수 + 1
       _priority = widget.existingItems.length + 1;
     }
   }
@@ -47,6 +47,7 @@ class _AddPlanScreenState extends State<AddPlanScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -57,7 +58,7 @@ class _AddPlanScreenState extends State<AddPlanScreen> {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          _isEdit ? '계획 수정' : '계획 추가',
+          _isEdit ? l10n.editPlanTitle : l10n.addPlanTitle,
           style: const TextStyle(
             color: Color(0xFF333333),
             fontSize: 17,
@@ -67,9 +68,9 @@ class _AddPlanScreenState extends State<AddPlanScreen> {
         actions: [
           TextButton(
             onPressed: _save,
-            child: const Text(
-              '저장',
-              style: TextStyle(
+            child: Text(
+              l10n.btnSave,
+              style: const TextStyle(
                 color: Color(0xFF4A90D9),
                 fontWeight: FontWeight.bold,
                 fontSize: 15,
@@ -83,10 +84,9 @@ class _AddPlanScreenState extends State<AddPlanScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // 계획 내용
-            const Text(
-              '계획 내용',
-              style: TextStyle(
+            Text(
+              l10n.planContentLabel,
+              style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
                 color: Color(0xFF888888),
@@ -98,7 +98,7 @@ class _AddPlanScreenState extends State<AddPlanScreen> {
               autofocus: true,
               maxLength: 50,
               decoration: InputDecoration(
-                hintText: '이번 주 계획을 입력하세요',
+                hintText: l10n.planContentHint,
                 hintStyle: const TextStyle(color: Color(0xFFCCCCCC)),
                 filled: true,
                 fillColor: const Color(0xFFF8F8F8),
@@ -119,10 +119,9 @@ class _AddPlanScreenState extends State<AddPlanScreen> {
             ),
             const SizedBox(height: 24),
 
-            // 우선순위
-            const Text(
-              '우선순위',
-              style: TextStyle(
+            Text(
+              l10n.priorityLabel,
+              style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
                 color: Color(0xFF888888),
@@ -165,13 +164,12 @@ class _AddPlanScreenState extends State<AddPlanScreen> {
             ),
             const SizedBox(height: 24),
 
-            // 점수 설정
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
-                  '점수',
-                  style: TextStyle(
+                Text(
+                  l10n.scoreLabel,
+                  style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                     color: Color(0xFF888888),
@@ -184,7 +182,7 @@ class _AddPlanScreenState extends State<AddPlanScreen> {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
-                    '$_score점',
+                    l10n.scoreTargetLabel(_score),
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
@@ -213,14 +211,15 @@ class _AddPlanScreenState extends State<AddPlanScreen> {
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: const [
-                Text('1점', style: TextStyle(fontSize: 11, color: Color(0xFFAAAAAA))),
-                Text('100점', style: TextStyle(fontSize: 11, color: Color(0xFFAAAAAA))),
+              children: [
+                Text(l10n.scoreMin,
+                    style: const TextStyle(fontSize: 11, color: Color(0xFFAAAAAA))),
+                Text(l10n.scoreMax,
+                    style: const TextStyle(fontSize: 11, color: Color(0xFFAAAAAA))),
               ],
             ),
             const SizedBox(height: 40),
 
-            // 저장 버튼
             SizedBox(
               width: double.infinity,
               height: 50,
@@ -234,7 +233,7 @@ class _AddPlanScreenState extends State<AddPlanScreen> {
                   ),
                 ),
                 child: Text(
-                  _isEdit ? '수정 완료' : '계획 추가',
+                  _isEdit ? l10n.btnEditDone : l10n.btnAddPlan,
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 16,
@@ -250,10 +249,11 @@ class _AddPlanScreenState extends State<AddPlanScreen> {
   }
 
   void _save() {
+    final l10n = AppLocalizations.of(context)!;
     final title = _titleController.text.trim();
     if (title.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('계획 내용을 입력해주세요')),
+        SnackBar(content: Text(l10n.planEmptyError)),
       );
       return;
     }

@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:timezone/timezone.dart' as tz;
+import 'package:timezone/data/latest_all.dart' as tzData;
 
 class NotificationService {
   static final NotificationService _instance = NotificationService._();
@@ -11,6 +13,8 @@ class NotificationService {
 
   bool _initialized = false;
 
+  static const int _resultNotifyId = 10;
+
   /// 초기화 - main.dart에서 1회 호출
   Future<void> init() async {
     if (_initialized) return;
@@ -19,19 +23,32 @@ class NotificationService {
       return; // Web은 알림 미지원
     }
 
-    const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
+    // timezone 초기화
+    tzData.initializeTimeZones();
+
+    const androidInit =
+        AndroidInitializationSettings('@mipmap/ic_launcher');
     const initSettings = InitializationSettings(android: androidInit);
 
     await _plugin.initialize(
       initSettings,
       onDidReceiveNotificationResponse: (details) {
-        // 알림 탭 시 아무 동작 없음 (앱 이미 실행 중)
+        // 알림 탭 시 앱 포커스 (별도 처리 불필요)
       },
     );
     _initialized = true;
   }
 
-  /// 잠금화면 알림 표시 (잠금 해제 시 호출)
+  /// Android 알림 권한 요청
+  Future<bool> requestPermission() async {
+    if (kIsWeb) return false;
+    final android = _plugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
+    final granted = await android?.requestNotificationsPermission();
+    return granted ?? false;
+  }
+
+  /// 즉시 알림 표시 (테스트용)
   Future<void> showLockScreenReminder({
     required String weekLabel,
     required int achievedScore,
@@ -42,13 +59,11 @@ class NotificationService {
     const androidDetails = AndroidNotificationDetails(
       'lock_reminder_channel',
       '주간 계획 알림',
-      channelDescription: '잠금화면 해제 시 이번 주 계획을 상단에 표시합니다',
+      channelDescription: '이번 주 계획 달성 현황을 알립니다',
       importance: Importance.high,
       priority: Priority.high,
       showWhen: false,
       ongoing: false,
-      styleInformation: BigTextStyleInformation(''),
-      visibility: NotificationVisibility.public, // 잠금화면에서도 보임
     );
 
     const details = NotificationDetails(android: androidDetails);
@@ -61,40 +76,47 @@ class NotificationService {
     );
   }
 
-  /// 지속 알림 (상단 상주 - ongoing)
-  Future<void> showPersistentNotification({
-    required String weekLabel,
-    required int achievedScore,
-    required int totalScore,
+  /// 주간 결과 입력 예약 알림
+  /// 매주 [weekStartDay] 요일 오전 7시에 알림 (zonedSchedule 반복)
+  Future<void> scheduleWeeklyResultNotify({
+    required int weekStartDay, // 1=월 ~ 7=일
   }) async {
     if (kIsWeb || !_initialized) return;
 
-    const androidDetails = AndroidNotificationDetails(
-      'persistent_channel',
-      '주간 계획 상태',
-      channelDescription: '상단 바에 이번 주 달성 현황을 상시 표시합니다',
-      importance: Importance.low,
-      priority: Priority.low,
-      showWhen: false,
-      ongoing: true, // 사용자가 직접 닫기 불가
-      autoCancel: false,
-      visibility: NotificationVisibility.public,
-    );
+    // 기존 예약 알림 취소 후 재등록
+    await _plugin.cancel(_resultNotifyId);
 
+    // 현재 시각 기준으로 다음 알림 시각 계산
+    final now = tz.TZDateTime.now(tz.local);
+    tz.TZDateTime scheduledDate = _nextWeekday(now, weekStartDay);
+
+    const androidDetails = AndroidNotificationDetails(
+      'result_notify_channel',
+      '결과 입력 알림',
+      channelDescription: '주간 결과 입력을 요청하는 알림입니다',
+      importance: Importance.high,
+      priority: Priority.high,
+      showWhen: true,
+    );
     const details = NotificationDetails(android: androidDetails);
 
-    await _plugin.show(
-      1,
-      'Plan Master · $weekLabel',
-      '달성 점수: $achievedScore / $totalScore점  |  탭해서 열기',
+    await _plugin.zonedSchedule(
+      _resultNotifyId,
+      'Plan Master - 결과를 입력해주세요',
+      '이번 주 계획 달성 점수를 입력할 시간입니다',
+      scheduledDate,
       details,
+      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      uiLocalNotificationDateInterpretation:
+          UILocalNotificationDateInterpretation.absoluteTime,
+      matchDateTimeComponents: DateTimeComponents.dayOfWeekAndTime,
     );
   }
 
-  /// 상주 알림 취소
-  Future<void> cancelPersistentNotification() async {
+  /// 결과 입력 알림 취소
+  Future<void> cancelResultNotify() async {
     if (kIsWeb || !_initialized) return;
-    await _plugin.cancel(1);
+    await _plugin.cancel(_resultNotifyId);
   }
 
   /// 모든 알림 취소
@@ -103,12 +125,29 @@ class NotificationService {
     await _plugin.cancelAll();
   }
 
-  /// Android 알림 권한 요청
-  Future<bool> requestPermission() async {
-    if (kIsWeb) return false;
-    final android = _plugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>();
-    final granted = await android?.requestNotificationsPermission();
-    return granted ?? false;
+  /// 다음 특정 요일 오전 7시 계산
+  /// [weekday] 1=월 ~ 7=일 (dart weekday 규칙)
+  tz.TZDateTime _nextWeekday(tz.TZDateTime from, int weekday) {
+    tz.TZDateTime scheduled = tz.TZDateTime(
+      tz.local,
+      from.year,
+      from.month,
+      from.day,
+      7, // 오전 7시
+      0,
+      0,
+    );
+
+    // 목표 요일까지 날짜 이동
+    while (scheduled.weekday != weekday) {
+      scheduled = scheduled.add(const Duration(days: 1));
+    }
+
+    // 이미 지났으면 다음 주로
+    if (scheduled.isBefore(from)) {
+      scheduled = scheduled.add(const Duration(days: 7));
+    }
+
+    return scheduled;
   }
 }
