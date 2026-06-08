@@ -13,7 +13,7 @@
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
 
     <application
-        android:label="Plan Master"
+        android:label="이번주 할일"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
