@@ -1,4 +1,4 @@
-package com.planmaster.plans
+package com.weekplan.app
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -42,7 +42,7 @@ class LockScreenReceiver : BroadcastReceiver() {
 
         val notification = NotificationCompat.Builder(context, channelId)
             .setSmallIcon(android.R.drawable.ic_menu_agenda)
-            .setContentTitle("Plan Master · $weekLabel")
+            .setContentTitle("이번주 할일 · $weekLabel")
             .setContentText("달성 점수: $achievedScore / $totalScore 점")
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
